@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yemisi Sofoluwe Consulting | Estate Surveying, Valuation & Facility Management</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  
+
+  
+<script src="js/tailwind-config.js"></script><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/motion.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-10 h-10 rounded-lg bg-gold-500 flex items-center justify-center text-navy-950 font-serif font-bold text-xl shadow-md group-hover:bg-gold-400 transition">
+            YS
+          </div>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-wide leading-tight">
+              Yemisi Sofoluwe
+            </span>
+            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gold-400 font-medium">
+              Consulting
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400">Home</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400">About Us</button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400">Services</button>
+          <button data-nav="blog" onclick="navigateTo('blog')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400 flex items-center gap-1.5">
+            <span>Blog &amp; Insights</span>
+            <i class="fa-solid fa-lock text-[10px] text-gold-400"></i>
+          </button>
+          <button onclick="navigateTo('contact')" class="ml-2 px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-sm font-semibold shadow-md transition">
+            Contact Us
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg text-slate-200 hover:bg-navy-800 focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-navy-800 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800">Home</button>
+      <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800">About Us</button>
+      <button data-nav="services" onclick="navigateTo('services'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800">Services</button>
+      <button data-nav="blog" onclick="navigateTo('blog'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800 flex items-center justify-between">
+        <span>Blog &amp; Insights</span>
+        <i class="fa-solid fa-lock text-xs text-gold-400"></i>
+      </button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu(false)" class="block w-full text-center mt-3 px-4 py-3 rounded-lg bg-gold-500 text-navy-950 text-sm font-semibold">
+        Contact Us
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow">
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-services" class="page-view active">
+      <div class="bg-navy-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold mb-2">Expertise</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold">Our Services</h1>
+          <p class="text-slate-300 mt-4 max-w-2xl">Comprehensive surveying, valuation, and management solutions designed for institutional precision and lasting value.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Service 1 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-scale-balanced"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-3">Estate Surveying &amp; Valuation</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+              Independent, defensible property and plant/machinery valuations adhering to ESVARBON and international valuation standards.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-4">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Mortgage &amp; Collateral Valuation</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> IFRS Financial Reporting &amp; Insurance</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Probate, Compensation &amp; Rating</li>
+            </ul>
+          </div>
+
+          <!-- Service 2 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-building-shield"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-3">Property &amp; Facility Management</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+              End-to-end operational management of commercial towers, residential estates, and retail spaces to maximize uptime and asset longevity.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-4">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Preventive &amp; Corrective Maintenance</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Service Charge Budgeting &amp; Audits</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Lease Administration &amp; Tenant Relations</li>
+            </ul>
+          </div>
+
+          <!-- Service 3 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-compass-drafting"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-3">Real Estate Advisory</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+              Data-driven counsel guiding investors, occupiers, and family offices through complex acquisitions, disposals, and portfolio strategies.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-4">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Acquisition &amp; Disposal Due Diligence</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Highest &amp; Best Use Analysis</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Corporate Occupier Representation</li>
+            </ul>
+          </div>
+
+          <!-- Service 4 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-helmet-safety"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-3">Project Management</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+              Structured oversight for new builds, fit-outs, and major refurbishments—keeping timelines, budgets, and quality tightly aligned.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-4">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Contractor Procurement &amp; Supervision</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Cost Control &amp; Milestone Reporting</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Handover &amp; Commissioning Audits</li>
+            </ul>
+          </div>
+
+          <!-- Service 5 -->
+          <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col">
+            <div class="w-12 h-12 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-xl mb-5">
+              <i class="fa-solid fa-chart-pie"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-navy-900 mb-3">Feasibility Studies</h3>
+            <p class="text-sm text-slate-600 leading-relaxed mb-5 flex-grow">
+              Rigorous financial modeling and market absorption studies to evaluate development viability before committing capital.
+            </p>
+            <ul class="text-xs text-slate-600 space-y-2 border-t border-slate-100 pt-4">
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> IRR, NPV &amp; Sensitivity Modeling</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Supply/Demand Benchmarking</li>
+              <li class="flex items-center gap-2"><i class="fa-solid fa-check text-gold-500"></i> Bankable Investment Memoranda</li>
+            </ul>
+          </div>
+
+          <!-- CTA Card -->
+          <div class="bg-navy-900 text-white rounded-2xl p-8 shadow-md flex flex-col justify-between">
+            <div>
+              <h3 class="font-serif text-2xl font-bold mb-3">Need a Custom Mandate?</h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Every property portfolio is unique. Speak directly with our consulting team for a tailored scope of work and fee proposal.
+              </p>
+            </div>
+            <button onclick="navigateTo('contact')" class="mt-6 w-full py-3 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 font-semibold transition">
+              Request Proposal
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== BLOG & PASSWORD-PROTECTED PORTAL ==================== -->
+    <section id="who-we-are" class="max-w-7xl mx-auto px-4 py-16"><h2 class="font-serif text-3xl font-bold text-navy-900 mb-2">Who We Are</h2><p class="text-slate-600 mb-8 max-w-2xl">Seven roles, one firm, one point of contact.</p><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6"><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Estate Valuers</h3><p class="text-slate-600">We give independent opinions of value for sale, purchase, mortgage, insurance, probate and company accounts. Each figure rests on inspection and market evidence.</p></div><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Property Managers</h3><p class="text-slate-600">We run your property so you do not have to: finding tenants, collecting rent, keeping records and supervising repairs.</p></div><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Facility Managers</h3><p class="text-slate-600">We keep buildings safe, clean and working, from routine maintenance to service contracts and regular inspections.</p></div><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Real Estate Agents</h3><p class="text-slate-600">We help you sell, buy or let property, handling marketing, viewings, negotiation and the paperwork through to completion.</p></div><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Feasibility and Viability Appraisers</h3><p class="text-slate-600">Before you commit money to a project, we test whether it is workable and whether it will pay.</p></div><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Auctioneers</h3><p class="text-slate-600">We conduct property and asset auctions openly and professionally, from valuation to the fall of the hammer.</p></div><div class="bg-white border-t-4 border-gold-400 rounded-xl shadow p-6"><h3 class="font-serif text-xl font-bold text-navy-900 mb-2">Real Estate Consultants</h3><p class="text-slate-600">We give plain advice on buying, holding, developing or selling property, so your next decision rests on evidence.</p></div></div></section><section class="max-w-4xl mx-auto px-4 py-16"><h2 class="font-serif text-3xl font-bold text-navy-900 mb-6">How an assignment runs</h2><details class="border-b py-4"><summary class="font-semibold cursor-pointer">1. Enquiry</summary><p class="mt-2 text-slate-600">Tell us the property, its location and the purpose of the work.</p></details><details class="border-b py-4"><summary class="font-semibold cursor-pointer">2. Quote and scope</summary><p class="mt-2 text-slate-600">We agree the fee and timeline before starting.</p></details><details class="border-b py-4"><summary class="font-semibold cursor-pointer">3. Inspection and research</summary><p class="mt-2 text-slate-600">We visit the property and study market evidence.</p></details><details class="border-b py-4"><summary class="font-semibold cursor-pointer">4. Report</summary><p class="mt-2 text-slate-600">We deliver our findings and walk you through them.</p></details></section><footer class="bg-navy-950 text-slate-400 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center text-navy-950 font-serif font-bold text-sm">YS</div>
+            <span class="font-serif text-white text-lg font-semibold">Yemisi Sofoluwe Consulting</span>
+          </div>
+          <p class="text-sm max-w-md leading-relaxed">
+            Chartered Estate Surveyors, Valuers, and Facility Management specialists delivering trusted real estate advisory across Nigeria.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">About Us</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-gold-400 transition">Services</button></li>
+            <li><button onclick="navigateTo('blog')" class="hover:text-gold-400 transition">Blog &amp; Insights</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-semibold mb-3">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li>Dopemu, Lagos</li>
+            <li>bukkyyemmy@yahoo.com</li>
+            <li>0803 446 6153</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-navy-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+        <p>&copy; 2026 Yemisi Sofoluwe Consulting. All rights reserved.</p>
+        <p>ESVARBON &amp; NIESV Compliant Practice</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application Logic -->
+  
+<script src="js/main.js"></script><script src="js/motion.js"></script>
+</body>
+</html>

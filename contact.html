@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yemisi Sofoluwe Consulting | Estate Surveying, Valuation & Facility Management</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome for crisp icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  
+
+  
+<script src="js/tailwind-config.js"></script><link rel="stylesheet" href="css/styles.css"><link rel="stylesheet" href="css/motion.css">
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased flex flex-col min-h-screen">
+
+  <!-- Toast Notification Container (replaces alert/confirm) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 bg-navy-900/95 backdrop-blur-md text-white shadow-lg border-b border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left focus:outline-none group">
+          <div class="w-10 h-10 rounded-lg bg-gold-500 flex items-center justify-center text-navy-950 font-serif font-bold text-xl shadow-md group-hover:bg-gold-400 transition">
+            YS
+          </div>
+          <div>
+            <span class="block font-serif text-lg sm:text-xl font-semibold tracking-wide leading-tight">
+              Yemisi Sofoluwe
+            </span>
+            <span class="block text-[10px] sm:text-xs uppercase tracking-[0.2em] text-gold-400 font-medium">
+              Consulting
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+          <button data-nav="home" onclick="navigateTo('home')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400">Home</button>
+          <button data-nav="about" onclick="navigateTo('about')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400">About Us</button>
+          <button data-nav="services" onclick="navigateTo('services')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400">Services</button>
+          <button data-nav="blog" onclick="navigateTo('blog')" class="nav-link px-3 lg:px-4 py-2 rounded-lg text-sm font-medium transition hover:text-gold-400 flex items-center gap-1.5">
+            <span>Blog &amp; Insights</span>
+            <i class="fa-solid fa-lock text-[10px] text-gold-400"></i>
+          </button>
+          <button onclick="navigateTo('contact')" class="ml-2 px-5 py-2.5 rounded-lg bg-gold-500 hover:bg-gold-400 text-navy-950 text-sm font-semibold shadow-md transition">
+            Contact Us
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-lg text-slate-200 hover:bg-navy-800 focus:outline-none" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-xl" id="mobile-menu-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-900 border-t border-navy-800 px-4 pt-2 pb-4 space-y-1 shadow-xl">
+      <button data-nav="home" onclick="navigateTo('home'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800">Home</button>
+      <button data-nav="about" onclick="navigateTo('about'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800">About Us</button>
+      <button data-nav="services" onclick="navigateTo('services'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800">Services</button>
+      <button data-nav="blog" onclick="navigateTo('blog'); toggleMobileMenu(false)" class="nav-link-mobile block w-full text-left px-4 py-3 rounded-lg text-sm font-medium hover:bg-navy-800 flex items-center justify-between">
+        <span>Blog &amp; Insights</span>
+        <i class="fa-solid fa-lock text-xs text-gold-400"></i>
+      </button>
+      <button onclick="navigateTo('contact'); toggleMobileMenu(false)" class="block w-full text-center mt-3 px-4 py-3 rounded-lg bg-gold-500 text-navy-950 text-sm font-semibold">
+        Contact Us
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="flex-grow">
+
+    <!-- ==================== HOME PAGE ==================== -->
+    <section id="page-contact" class="page-view active">
+      <div class="bg-navy-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p class="text-xs uppercase tracking-[0.2em] text-gold-400 font-semibold mb-2">Get In Touch</p>
+          <h1 class="font-serif text-4xl sm:text-5xl font-bold">Contact Us</h1>
+          <p class="text-slate-300 mt-4 max-w-2xl">Connect with our Lagos office to schedule a valuation, facility audit, or real estate advisory consultation.</p>
+        </div>
+      </div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <!-- Contact Form -->
+          <div class="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 border border-slate-200 shadow-sm">
+            <h2 class="font-serif text-2xl font-bold text-navy-900 mb-2">Send an Inquiry</h2>
+            <p class="text-sm text-slate-500 mb-6">Our team responds to all corporate and private inquiries within one business day.</p>
+            <form onsubmit="submitContactForm(event)" class="space-y-5">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Full Name</label>
+                  <input type="text" placeholder="Jane Doe" class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" required />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Email Address</label>
+                  <input type="email" placeholder="jane@company.com" class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" required />
+                </div>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Phone Number</label>
+                  <input type="tel" placeholder="+234 800 000 0000" class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" />
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1.5">Service Required</label>
+                  <select class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500 bg-white">
+                    <option>Estate Surveying &amp; Valuation</option>
+                    <option>Property &amp; Facility Management</option>
+                    <option>Real Estate Advisory</option>
+                    <option>Project Management</option>
+                    <option>Feasibility Studies</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Message / Mandate Details</label>
+                <textarea rows="4" placeholder="Briefly describe your property, location, and timeline..." class="w-full px-4 py-3 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-gold-500" required></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-8 py-3.5 rounded-lg bg-navy-900 hover:bg-navy-800 text-white font-semibold text-sm shadow-md transition">
+                Submit Inquiry
+              </button>
+            </form>
+          </div>
+
+          <!-- Office Details -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-navy-900 text-white rounded-3xl p-8 space-y-6 shadow-md">
+              <h3 class="font-serif text-2xl font-bold text-gold-400">Lagos Office</h3>
+              <div class="space-y-4 text-sm">
+                <div class="flex items-start gap-3.5">
+                  <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
+                  <div>
+                    <p class="font-semibold">Headquarters</p>
+                    <p class="text-slate-300">5 Jaiyeola Street, Dopemu, Lagos</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <i class="fa-solid fa-phone text-gold-400 mt-1"></i>
+                  <div>
+                    <p class="font-semibold">Telephone</p>
+                    <p class="text-slate-300">0803 446 6153<br />0705 430 0356</p>
+                  </div>
+                </div>
+                <div class="flex items-start gap-3.5">
+                  <i class="fa-solid fa-envelope text-gold-400 mt-1"></i>
+                  <div>
+                    <p class="font-semibold">Email</p>
+                    <p class="text-slate-300">bukkyyemmy@yahoo.com</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm">
+              <h3 class="font-serif text-xl font-bold text-navy-900 mb-4">Business Hours</h3>
+              <ul class="space-y-2.5 text-sm text-slate-600">
+                <li class="flex justify-between"><span>Monday – Friday</span><span class="font-semibold text-navy-900">8:30 AM – 5:00 PM</span></li>
+                <li class="flex justify-between"><span>Saturday</span><span class="font-semibold text-navy-900">By Appointment</span></li>
+                <li class="flex justify-between"><span>Sunday</span><span class="font-semibold text-slate-400">Closed</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-navy-950 text-slate-400 border-t border-navy-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-8 h-8 rounded bg-gold-500 flex items-center justify-center text-navy-950 font-serif font-bold text-sm">YS</div>
+            <span class="font-serif text-white text-lg font-semibold">Yemisi Sofoluwe Consulting</span>
+          </div>
+          <p class="text-sm max-w-md leading-relaxed">
+            Chartered Estate Surveyors, Valuers, and Facility Management specialists delivering trusted real estate advisory across Nigeria.
+          </p>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-semibold mb-3">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><button onclick="navigateTo('home')" class="hover:text-gold-400 transition">Home</button></li>
+            <li><button onclick="navigateTo('about')" class="hover:text-gold-400 transition">About Us</button></li>
+            <li><button onclick="navigateTo('services')" class="hover:text-gold-400 transition">Services</button></li>
+            <li><button onclick="navigateTo('blog')" class="hover:text-gold-400 transition">Blog &amp; Insights</button></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white text-sm font-semibold mb-3">Connect</h4>
+          <ul class="space-y-2 text-sm">
+            <li>Dopemu, Lagos</li>
+            <li>bukkyyemmy@yahoo.com</li>
+            <li>0803 446 6153</li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-navy-800 mt-10 pt-6 flex flex-col sm:flex-row items-center justify-between text-xs gap-4">
+        <p>&copy; 2026 Yemisi Sofoluwe Consulting. All rights reserved.</p>
+        <p>ESVARBON &amp; NIESV Compliant Practice</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application Logic -->
+  
+<script src="js/main.js"></script><script src="js/motion.js"></script>
+</body>
+</html>
